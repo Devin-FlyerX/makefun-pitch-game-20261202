@@ -16,4 +16,7 @@ if (ENTRY.length < 1 || ENTRY.length > 140) {
 if (ENTRY.trim().length === 0) {
   throw new Error("entry must not be only white space");
 }
+if (ENTRY.includes("\n") || ENTRY.includes("\r")) {
+  throw new Error("entry must be a single line");
+}
 writeFileSync(join(outDir, "entry.txt"), ENTRY, "utf8");
